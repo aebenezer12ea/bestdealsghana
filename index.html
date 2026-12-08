@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BestDeals Ghana - V2.6</title>
+<meta name="theme-color" content="#0b6e4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BestDeals Ghana">
+<link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=180&q=80">
+<link rel="icon" href="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=180&q=80">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f6f7f9;color:#111;padding-bottom:90px}
+header{background:#0b6e4f;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.btn{background:#0b6e4f;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btn2{background:#fff;color:#0b6e4f;border:1px solid #0b6e4f}
+.btnRed{background:#c0392b;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btnWA{background:#25D366;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btnLock{background:#f39c12;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btnGold{background:#f1c40f;color:#111;border:0;padding:11px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btnSold{background:#27ae60;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btnGrey{background:#7f8c8d;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.wrap{max-width:900px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
+h2{font-size:18px;margin-bottom:6px} p{font-size:14px;color:#444;line-height:1.5}
+.badge{display:inline-block;background:#e8f5ee;color:#0b6e4f;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.land img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.small{font-size:12px;color:#777}
+.caution{background:#fdecea;border:2px solid #c0392b;border-radius:10px;padding:10px;margin-top:8px;color:#922b21;font-size:13px;line-height:1.5}
+.logoCircle{background:#fff;color:#0b6e4f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+#splash{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transition:opacity .6s}
+#splash.hide{opacity:0;pointer-events:none}
+#splashImg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.75}
+#splashContent{position:relative;z-index:2;background:rgba(0,0,0,.55);padding:22px;border-radius:18px;margin:16px}
+#splashContent h1{font-size:32px} #splashContent p{color:#fff}
+#docViewer{display:none;position:fixed;inset:0;background:#111;z-index:9998;color:#fff;padding:14px}
+#docViewer .docBox{position:relative;background:#fff;color:#111;border-radius:12px;padding:14px;margin-top:12px;user-select:none;-webkit-user-select:none;overflow:hidden}
+#docViewer .docBox img{width:100%;border-radius:8px;pointer-events:none}
+.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.18;font-weight:800;font-size:22px;transform:rotate(-25deg);text-align:center}
+body.screenshot-block .docBox{filter:blur(20px)}
+.veri{border:1px solid #ddd;border-radius:12px;padding:12px;margin:6px 0}
+.veri.best{border:2px solid #f1c40f;background:#fef9e7}
+.bottomNav{position:fixed;bottom:12px;left:12px;right:12px;background:#fff;border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:flex;justify-content:space-around;padding:10px 4px;z-index:999}
+.bottomNav button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#888;font-weight:600;padding:4px 10px}
+.bottomNav button.active{color:#0b6e4f}
+.bottomNav button .ico{font-size:24px;line-height:1}
+.bottomNav button.sellBtn{color:#0b6e4f}
+.bottomNav button.sellBtn .ico{background:#0b6e4f;color:#fff;border-radius:10px;padding:2px 6px;font-size:20px;position:relative}
+.bottomNav button.sellBtn .dot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:#0b6e4f;border-radius:50%;border:2px solid #fff}
+#adminLock{display:none;position:fixed;inset:0;z-index:10000;background:#0b6e4f;align-items:center;justify-content:center;padding:20px}
+#adminLock .lockCard{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.momoBox{background:#fef9e7;border:2px dashed #f1c40f;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+#installBanner{display:none;background:#111;color:#fff;border-radius:14px;padding:14px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div id="splash"><img id="splashImg" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80"><div id="splashContent"><div style="width:90px;height:90px;background:#fff;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:50px">🏡</div><h1>BestDeals Ghana</h1><p>Verified Lands. Escrow Protected.<br>V2.6 - Install App</p><p class="small" style="color:#fff;margin-top:8px">Loading...</p></div></div>
+<div id="adminLock"><div class="lockCard"><div style="width:70px;height:70px;background:#0b6e4f;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:36px">🏡</div><p style="font-weight:800;margin-top:8px">BestDeals Ghana</p><div style="font-size:28px;margin-top:8px">🔒</div><h2 style="margin-top:8px">Admin Login</h2><p class="small">BestDeals Ghana - Control Room<br>Enter your Admin Code to continue.</p><input id="adminCode" type="password" placeholder="Enter Admin Code" autocomplete="off"><button class="btn" onclick="doAdmin()">Login as Admin</button><p class="small" id="adminError" style="color:#c0392b;font-weight:700;margin-top:8px"></p><p class="small" style="margin-top:10px"><a href="./" style="color:#0b6e4f">← Back to Home (Buyer View)</a></p></div></div>
+<header id="mainHeader"><div style="display:flex;align-items:center;gap:8px"><div style="width:38px;height:38px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">🏡</div><div><b>BestDeals Ghana</b><br><span>Verified • Escrow • V2.6</span></div></div><span class="badge">V2.6</span></header>
+<div class="wrap" id="mainWrap">
+<div id="installBanner"><b>📱 Install BestDeals Ghana App</b><p style="color:#ddd">Install it like a real app - fast, on your Home Screen, no Play Store needed.</p><button class="btn" style="background:#fff;color:#111;margin-top:8px" onclick="installApp()">📱 Install App Now</button><p class="small" style="color:#ccc;margin-top:6px" id="installHint">Android: Tap Install. iPhone: Share → Add to Home Screen.</p></div>
+<div class="card" id="homeSection"><div style="text-align:center;margin-bottom:10px"><div style="width:80px;height:80px;background:#0b6e4f;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:44px">🏡</div><h2 style="margin-top:8px">BestDeals Ghana</h2><p class="small">Verified Lands. Escrow Protected.</p></div><h2>Welcome 👋</h2><p>Buy verified land safely. Money stays in Escrow until you verify.</p><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" onclick="showAuth()">Sign Up / Login</button><button class="btn" style="background:#111" onclick="installApp()">📱 Install App</button></div><div id="authBox" style="display:none;margin-top:10px"><input id="authName" placeholder="Full Name"><input id="authEmail" placeholder="Email"><input id="authPass" type="password" placeholder="Password"><button class="btn" onclick="doAuth()">Continue</button><p class="small" id="authMsg"></p></div><p class="small" id="userLine" style="margin-top:8px">Not logged in</p><p class="small">📱 <b>App:</b> Tap Install App above - same lands, same account, no reload.</p></div>
+<div class="card" id="adminPanel" style="display:none;border:3px solid #e67e22;background:#fff8f0"><h2>👑 MY CONTROL ROOM - Dashboard</h2><p class="small">Only Admin sees this. You can do everything users can do + control here.</p><div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><button class="btn" onclick="showDashTab('pending')">Pending</button><button class="btn btn2" onclick="showDashTab('veri')">Verification Orders</button><button class="btn btn2" onclick="showDashTab('all')">All Lands</button><button class="btnGold" onclick="showDashTab('archive')">📦 Archive / Records</button></div><p><b>Total:</b> <span id="statTotal">0</span> | <b>Pending:</b> <span id="statPending">0</span> | <b>Approved:</b> <span id="statApproved">0</span> | <b>Sold:</b> <span id="statSold">0</span> | <b>Deleted:</b> <span id="statDeleted">0</span> | <b>Veri Orders:</b> <span id="statVeri">0</span></p>
+<div id="dashPending"><h3 style="margin-top:10px">Pending Lands - Approve / Reject</h3><div id="pendingList" style="margin-top:10px"></div></div>
+<div id="dashVeri" style="display:none"><h3 style="margin-top:10px">Verification Orders</h3><div id="veriOrders"></div></div>
+<div id="dashAll" style="display:none"><h3 style="margin-top:10px">All Lands - Full Control: Approve / Sold / Delete</h3><p class="small">Sold lands disappear from buyers. Deleted lands go to Archive with reason.</p><div id="allList"></div></div>
+<div id="dashArchive" style="display:none"><h3 style="margin-top:10px">📦 ARCHIVE - Full Records - Review Anytime</h3><p class="small">Shows: Date of Approval | Date Sold (if sold) | Date Deleted + Why (if deleted) | Views (taps to open details)</p><input id="archiveSearch" placeholder="Search archive by title / location..." oninput="renderAdmin()"><div id="archiveList"></div></div>
+</div>
+<div class="card" style="border:2px solid #0b6e4f"><h2>🛡️ Escrow Protection</h2><p><b>Escrow:</b> Money stays in Escrow until you verify. Pay ONLY to Admin, never pay seller directly for Documented lands.</p><div class="momoBox"><b>Pay Escrow To MoMo:</b><br><b style="font-size:18px">0540329903</b><br><span class="small">MTN MoMo - Admin Only</span></div></div>
+<div class="card"><h2>📞 Contact Rules - FINAL</h2><p><b>📄 Documented Land:</b> ✅ FREE - Chat <b>Admin - 0540329903</b><br><b>👨‍👩‍👧 Family / Stool Land:</b> 🔒 Pay <b>GH₵ 20</b> to unlock - then Chat <b>Seller's Number</b> (number seller uploaded)</p><p class="small">Documented: All chats to Admin. Family/Stool: After unlock, chat goes to seller's uploaded number.</p><div class="caution"><b>⚠️ CAUTION - FAMILY / STOOL LAND:</b><br>This land has NO documents. Verify land details THOROUGHLY before making ANY payment - visit the land, meet family / stool elders, confirm true owner, check for double sale / litigation. Use our Verification Service. Do NOT pay full price without verification.</div></div>
+<div class="card" style="border:2px solid #f1c40f"><h2>✅ Verification Services - Don't Buy Blind!</h2><p>We verify the land for you BEFORE you pay in full:</p><p style="background:#fef9e7;padding:8px;border-radius:8px"><b>💛 Pay Verification To MoMo: 0540329903</b></p>
+<div class="veri"><b>🔍 Lands Commission Search - GHS 400</b><p class="small">Check true owner, no litigation, no double sale.</p><button class="btn" style="margin-top:6px" onclick="buyVerification('Lands Commission Search','GHS 400')">Buy Search - GHS 400</button></div>
+<div class="veri"><b>🏗️ Zoning Check - GHS 200</b><p class="small">Check if land is for residential / commercial, not road / water / school zone.</p><button class="btn" style="margin-top:6px" onclick="buyVerification('Zoning Check','GHS 200')">Buy Zoning - GHS 200</button></div>
+<div class="veri"><b>📝 Agreement - GHS 400</b><p class="small">Legal sale agreement signed by seller + witnesses.</p><button class="btn" style="margin-top:6px" onclick="buyVerification('Agreement','GHS 400')">Buy Agreement - GHS 400</button></div>
+<div class="veri best"><b>⭐ FULL PACKAGE - GHS 900 <span style="color:#27ae60">(Save GHS 100!)</span></b><p class="small">Search (400) + Zoning (200) + Agreement (400) = 1000, you pay only 900.</p><button class="btnGold" style="margin-top:6px" onclick="buyVerification('Full Package','GHS 900')">Buy Full Package - GHS 900 ⭐ BEST VALUE</button></div>
+</div>
+<div class="card" id="uploadCard" style="display:none"><h2>Upload Land (Sellers + Admin)</h2><p class="small" id="uploadNote">Login to upload.</p><div class="momoBox"><b>💛 Listing Fee - Pay Before Upload:</b><br><b>📄 Documented Land: GH₵ 20</b><br><b>👨‍👩‍👧 Family / Stool (Undocumented): GH₵ 100</b><br><b style="font-size:18px">MoMo: 0540329903</b><br><span class="small">Send fee to this MoMo, then tap Submit.</span></div><input id="landTitle" placeholder="Land Title"><input id="landPrice" placeholder="Price e.g. GH₵ 85,000"><input id="landLocation" placeholder="Location"><input id="landSize" placeholder="Size e.g. 70x100 ft"><select id="landType"><option value="Documented">📄 Documented Land - Listing Fee GH₵ 20</option><option value="Family">👨‍👩‍👧 Family Land - Listing Fee GH₵ 100</option><option value="Stool">👑 Stool Land - Listing Fee GH₵ 100</option></select><input id="sellerPhone" placeholder="Your WhatsApp Number e.g. 233201234567 - This is the number buyers will chat after unlock for Family/Stool"><p><b>📸 Land Photo - Choose from Gallery:</b></p><input type="file" id="landPhotoFile" accept="image/*"><img id="photoPreview" style="width:100%;border-radius:10px;display:none;margin-top:6px"><p><b>📄 Document Photo - Protected:</b></p><input type="file" id="landDocFile" accept="image/*"><img id="docPreview" style="width:100%;border-radius:10px;display:none;margin-top:6px"><textarea id="landDesc" placeholder="Description"></textarea><button class="btn" onclick="addLand()">Submit for Admin Approval</button><p class="small" id="adminAutoNote" style="display:none;color:#e67e22;font-weight:700">Admin Note: Your land will still go to Pending first, then you approve it in your Dashboard.</p></div>
+<div class="card" id="browseSection"><h2>🔍 Search / Filter</h2><input id="searchBox" placeholder="Search by location, title..." oninput="renderLands()"><select id="filterPrice" onchange="renderLands()"><option value="">All Prices</option><option value="50000">Under GH₵ 50,000</option><option value="100000">Under GH₵ 100,000</option><option value="200000">Under GH₵ 200,000</option></select><select id="filterType" onchange="renderLands()"><option value="">All Land Types</option><option value="Documented">📄 Documented Only</option><option value="Family">👨‍👩‍👧 Family Only</option><option value="Stool">👑 Stool Only</option></select></div>
+<div class="card"><h2>Available Lands - LIVE 🌍</h2><p class="small">Only Admin-approved lands show here - Visible to EVERYONE. Sold / Deleted lands are HIDDEN.</p><p class="small" id="liveStatus">Connecting...</p><button class="btn btn2" style="margin:8px 0" onclick="loadLands()">🔄 Refresh Lands</button><div id="landList" class="grid" style="margin-top:12px"></div><p id="noLands" style="margin-top:10px">No approved lands yet.</p></div>
+<div class="card" id="messagesSection"><h2>💬 Messages</h2><p>Documented: Chat Admin. Family/Stool: After unlock, chat Seller. Tap any land > WhatsApp.</p><button class="btn btn2" onclick="alert('Messages: Open a land and tap WhatsApp.')">Open WhatsApp Chats</button></div>
+<div class="card" id="profileSection"><h2>👤 Profile</h2><p id="profileLine">Not logged in. Sign Up / Login above to upload land and unlock contacts.</p><button class="btn" onclick="showAuth()">Sign Up / Login</button><button class="btn" style="background:#111;margin-top:8px" onclick="installApp()">📱 Install App</button></div>
+</div>
+<div class="bottomNav" id="mainNav">
+<button id="navHome" class="active" onclick="goNav('home')"><span class="ico">🏠</span>Home</button>
+<button id="navBrowse" onclick="goNav('browse')"><span class="ico">🔍</span>Browse</button>
+<button id="navSell" class="sellBtn" onclick="goNav('sell')"><span class="ico">+<span class="dot"></span></span>Sell</button>
+<button id="navMessages" onclick="goNav('messages')"><span class="ico">💬</span>Messages</button>
+<button id="navProfile" onclick="goNav('profile')"><span class="ico">👤</span>Profile</button>
+</div>
+<div id="docViewer"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔒 Protected Document</b><button onclick="closeDoc()" style="background:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700">✕ Close</button></div><p class="small" style="color:#ccc;margin-top:6px">Screenshots are blocked. Watermarked.</p><div class="docBox" id="docBox"><img id="docImg" src=""><div class="watermark" id="docWatermark">PROTECTED</div><p style="margin-top:8px;font-size:13px">Viewing only - no download, no screenshot.</p></div></div>
+<script>
+const manifestData={name:"BestDeals Ghana",short_name:"BestDeals",start_url:"./",display:"standalone",background_color:"#0b6e4f",theme_color:"#0b6e4f",icons:[{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=512&q=80",sizes:"512x512",type:"image/jpeg",purpose:"any"}]};
+const manifestBlob=new Blob([JSON.stringify(manifestData)],{type:"application/json"}); const manifestURL=URL.createObjectURL(manifestBlob); const link=document.createElement("link"); link.rel="manifest"; link.href=manifestURL; document.head.appendChild(link);
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(); deferredPrompt=e; document.getElementById("installBanner").style.display="block";});
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
+function installApp(){
+if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(r=>{ if(r.outcome==="accepted") alert("✅ App Installed! Check your Home Screen."); deferredPrompt=null; }); return; }
+if(isIOS()){ alert("iPhone: Tap Share ⬆️ at bottom → Scroll down → Add to Home Screen → Add.\n\nBestDeals Ghana will appear like a real app!"); return; }
+if(window.matchMedia("(display-mode: standalone)").matches){ alert("✅ App is already installed!"); return; }
+alert("Android: Tap ⋮ (3 dots) at top right → Add to Home Screen / Install App.\n\nOr on Chrome: Tap Install in the address bar.");
+}
+if(window.matchMedia("(display-mode: standalone)").matches){ } else { setTimeout(()=>{ if(!deferredPrompt && !isIOS()) document.getElementById("installBanner").style.display="block"; },4000); }
+const DB_URL = "https://bestdealsghana-c3944-default-rtdb.firebaseio.com/lands";
+const VERI_URL = "https://bestdealsghana-c3944-default-rtdb.firebaseio.com/verification_orders";
+const ADMIN_CODE = "BDGH31";
+const MOMO_NUMBER = "0540329903";
+const ADMIN_WA = "233540329903";
+const splashPics=["https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80","https://images.unsplash.com/photo-1449844908441-8829872d2607?w=900&q=80","https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&q=80"];
+let si=0; setInterval(()=>{si=(si+1)%splashPics.length;document.getElementById('splashImg').src=splashPics[si];},1200);
+setTimeout(()=>document.getElementById('splash').classList.add('hide'),3200);
+let user=null, isAdmin=false, lands=[], allEntries=[], photoData="", docData="", veriOrders=[];
+let isAdminPage = window.location.search.includes('admin');
+if(isAdminPage){
+document.getElementById('mainHeader').style.display='none';
+document.getElementById('mainWrap').style.display='none';
+document.getElementById('mainNav').style.display='none';
+document.getElementById('adminLock').style.display='flex';
+document.getElementById('splash').style.display='none';
+}
+function fmtDate(ts){ if(!ts) return '—'; return new Date(ts).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+function showDashTab(t){
+document.getElementById('dashPending').style.display = t==='pending'?'block':'none';
+document.getElementById('dashVeri').style.display = t==='veri'?'block':'none';
+document.getElementById('dashAll').style.display = t==='all'?'block':'none';
+document.getElementById('dashArchive').style.display = t==='archive'?'block':'none';
+}
+function goNav(tab){
+document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('active'));
+document.getElementById('nav'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
+if(tab==='home'){window.scrollTo({top:0,behavior:'smooth'});}
+if(tab==='browse'){document.getElementById('browseSection').scrollIntoView({behavior:'smooth'});}
+if(tab==='sell'){ if(!user){alert('Please Sign Up / Login first to Sell'); showAuth(); window.scrollTo({top:0,behavior:'smooth'}); return;} document.getElementById('uploadCard').style.display='block'; document.getElementById('uploadCard').scrollIntoView({behavior:'smooth'}); }
+if(tab==='messages'){document.getElementById('messagesSection').scrollIntoView({behavior:'smooth'});}
+if(tab==='profile'){document.getElementById('profileSection').scrollIntoView({behavior:'smooth'});}
+}
+function showAuth(){document.getElementById('authBox').style.display='block';}
+function doAuth(){const n=document.getElementById('authName').value||'Buyer';const e=document.getElementById('authEmail').value||'buyer@email.com';user={name:n,email:e};document.getElementById('userLine').innerText='Logged in as: '+n+' ('+e+')'+(isAdmin?' 👑 ADMIN':'');document.getElementById('profileLine').innerText='Logged in as: '+n+' ('+e+')'+(isAdmin?' 👑 ADMIN - You can do everything + Dashboard':'');document.getElementById('uploadCard').style.display='block';document.getElementById('authMsg').innerText='Welcome, '+n+'!';}
+function doAdmin(){
+const c=document.getElementById('adminCode').value;
+if(c===ADMIN_CODE){
+isAdmin=true; user={name:'ADMIN',email:'admin@bestdealsghana.com'};
+document.getElementById('adminLock').style.display='none';
+document.getElementById('mainHeader').style.display='flex';
+document.getElementById('mainWrap').style.display='block';
+document.getElementById('mainNav').style.display='flex';
+document.getElementById('adminPanel').style.display='block';
+document.getElementById('uploadCard').style.display='block';
+document.getElementById('adminAutoNote').style.display='block';
+document.getElementById('uploadNote').innerText='Logged in as ADMIN 👑 - You can upload like any user + control in Dashboard above.';
+document.getElementById('userLine').innerText='Logged in as ADMIN 👑 - Full Access + Dashboard';
+document.getElementById('profileLine').innerText='Logged in as ADMIN 👑 - You can do everything users can do + Dashboard (Control Room)';
+document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});
+renderAdmin();
+} else { document.getElementById('adminError').innerText='❌ Wrong Code. Try again.'; document.getElementById('adminCode').value=''; }
+}
+function fileToData(id,cb){const f=document.getElementById(id).files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(f);}
+document.getElementById('landPhotoFile').addEventListener('change',()=>fileToData('landPhotoFile',d=>{photoData=d;const p=document.getElementById('photoPreview');p.src=d;p.style.display='block';}));
+document.getElementById('landDocFile').addEventListener('change',()=>fileToData('landDocFile',d=>{docData=d;const p=document.getElementById('docPreview');p.src=d;p.style.display='block';}));
+function isUnlocked(key){ if(isAdmin) return true; return localStorage.getItem('unlocked_'+key)==='yes'; }
+function unlockContact(key, title){
+if(isAdmin){ alert('Admin: Contact is already open for you.'); renderLands(); return; }
+if(!user){alert('Please Sign Up / Login first to unlock contact');return;}
+if(confirm('⚠️ CAUTION - FAMILY / STOOL LAND\nThis land has NO documents.\nVerify land details THOROUGHLY before making ANY payment - visit land, meet elders, confirm true owner, check double sale.\n\nUnlock "'+title+'" - GH₵ 20\nSend GH₵ 20 to MoMo: 0540329903\nTap OK after you have paid.')){
+localStorage.setItem('unlocked_'+key,'yes');
+alert('✅ Contact unlocked - Seller number now open.\n⚠️ Remember: Verify thoroughly before paying seller.'); renderLands();
+}
+}
+function payEscrow(title, price){
+alert('🛡️ ESCROW PAYMENT for "'+title+'"\nPrice: '+price+'\n\nSend payment to MTN MoMo:\n0540329903\n\nAfter payment, WhatsApp Admin on 0540329903 with screenshot + Land Title. Money stays in Escrow until you verify the land.');
+window.open('https://wa.me/233540329903?text='+encodeURIComponent('Hi Admin, I want to pay ESCROW for land: '+title+' - '+price+'. I have sent to MoMo 0540329903. Here is my screenshot.'),'_blank');
+}
+async function buyVerification(service, price){
+if(!user){alert('Please Sign Up / Login first to buy verification');return;}
+const land = prompt('Which land is this verification for? Type the Land Title:');
+if(!land) return;
+if(confirm('Buy '+service+' - '+price+' for land: '+land+'?\n\nPay to MTN MoMo:\n0540329903\n\nTap OK after you have paid.')){
+await fetch(VERI_URL+'.json',{method:'POST',body:JSON.stringify({service,price,land,buyer:user.name,email:user.email,time:Date.now(),status:'paid-pending'})});
+alert('✅ Verification Ordered! '+service+' - '+price+'\nPay to: 0540329903\nAdmin will contact you on WhatsApp for: '+land);
+loadVeri();
+}
+}
+async function buyVerificationForLand(key, title){
+const choice = prompt('Choose Verification for "'+title+'":\n1 = Lands Commission Search - GHS 400\n2 = Zoning Check - GHS 200\n3 = Agreement - GHS 400\n4 = Full Package - GHS 900 (BEST VALUE)\n\nPay to MoMo: 0540329903\nType 1, 2, 3 or 4:');
+const map={'1':['Lands Commission Search','GHS 400'],'2':['Zoning Check','GHS 200'],'3':['Agreement','GHS 400'],'4':['Full Package','GHS 900']};
+if(!map[choice]) return;
+if(!user){alert('Please Sign Up / Login first');return;}
+await fetch(VERI_URL+'.json',{method:'POST',body:JSON.stringify({service:map[choice][0],price:map[choice][1],land:title,buyer:user.name,email:user.email,time:Date.now(),status:'paid-pending'})});
+alert('✅ Ordered: '+map[choice][0]+' - '+map[choice][1]+' for '+title+'\nPay to: 0540329903');
+loadVeri();
+}
+async function loadVeri(){
+try{ const r=await fetch(VERI_URL+'.json'); const v=await r.json()||{}; veriOrders=Object.values(v).reverse(); if(isAdmin) renderVeri(); }catch(e){}
+}
+function renderVeri(){
+const box=document.getElementById('veriOrders'); if(!box) return; box.innerHTML='';
+if(!veriOrders.length){box.innerHTML='<p>No verification orders yet.</p>';return;}
+veriOrders.forEach(o=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${o.service} - ${o.price}</b><p>Land: ${o.land}</p><p>Buyer: ${o.buyer} (${o.email})</p>`;box.appendChild(d);});
+}
+async function loadLands(){
+try{
+const r=await fetch(DB_URL+'.json'); const val=await r.json()||{};
+document.getElementById('liveStatus').innerText='🟢 LIVE - Connected to Firebase (Database Included)';
+allEntries=Object.entries(val);
+lands=allEntries.filter(([k,v])=>v.status==='approved').map(([k,v])=>({...v,_key:k})).reverse();
+renderLands(); if(isAdmin) renderAdmin(); loadVeri();
+}catch(e){ document.getElementById('liveStatus').innerText='🔴 Not connected - Tap refresh'; }
+}
+async function addLand(){
+if(!user){alert('Please Sign Up / Login first');return;}
+const l={title:document.getElementById('landTitle').value,price:document.getElementById('landPrice').value,loc:document.getElementById('landLocation').value,size:document.getElementById('landSize').value,type:document.getElementById('landType').value,phone:document.getElementById('sellerPhone').value,photo:photoData,doc:docData,desc:document.getElementById('landDesc').value,seller:user.name,status:'pending',views:0,createdAt:Date.now(),approvedAt:null,soldAt:null,deletedAt:null,deleteReason:'',time:Date.now()};
+if(!l.title||!l.price){alert('Add title + price');return;}
+if(!photoData){alert('Please choose a Land Photo from Gallery');return;}
+const fee = l.type==='Documented' ? 'GH₵ 20' : 'GH₵ 100';
+if(!isAdmin){
+if(!confirm('Listing Fee: '+fee+' for '+l.type+' Land\n\nSTEP 1: Send '+fee+' to MTN MoMo:\n0540329903\n\nSTEP 2: Tap OK after you have paid. Admin will check payment before approving.')) return;
+}
+await fetch(DB_URL+'.json',{method:'POST',body:JSON.stringify({...l,listingFee:fee})});
+alert('✅ Submitted! Listing Fee: '+fee+' - Send to MoMo 0540329903 if not yet paid. '+(isAdmin?'As Admin, go to your Dashboard to Approve it.':'Admin will review.')); loadLands();
+}
+async function setStatus(key,status){
+let extra={};
+if(status==='approved'){ extra={approvedAt:Date.now()}; }
+await fetch(DB_URL+'/'+key+'.json',{method:'PATCH',body:JSON.stringify({status,...extra})});
+alert(status==='approved'?'✅ Approved! Now visible to all buyers. Date of Approval saved.':'❌ Rejected.'); loadLands();
+}
+async function markSold(key,title){
+if(!confirm('Confirm this land is SOLD?\n\n"'+title+'"\n\nIt will disappear from buyers and Date Sold will be saved in Archive.')) return;
+await fetch(DB_URL+'/'+key+'.json',{method:'PATCH',body:JSON.stringify({status:'sold',soldAt:Date.now()})});
+alert('✅ Marked as SOLD! Saved in Archive.'); loadLands();
+}
+async function deleteLand(key,title){
+const reason = prompt('DELETE LAND: "'+title+'"\n\nWhy are you deleting it? Type the reason (e.g. Fishy documents, Double sale, Fake owner, Litigation):');
+if(reason===null) return;
+if(!reason.trim()){ alert('Please type WHY you are deleting it. This is saved in Archive.'); return; }
+if(!confirm('Are you SURE to delete "'+title+'"?\nReason: '+reason+'\n\nIt will go to Archive, buyers will NOT see it.')) return;
+await fetch(DB_URL+'/'+key+'.json',{method:'PATCH',body:JSON.stringify({status:'deleted',deletedAt:Date.now(),deleteReason:reason})});
+alert('🗑️ Deleted! Reason saved in Archive.'); loadLands();
+}
+async function trackView(key){
+try{
+const cur = allEntries.find(([k,v])=>k===key);
+const newViews = (cur?cur[1].views||0:0)+1;
+await fetch(DB_URL+'/'+key+'.json',{method:'PATCH',body:JSON.stringify({views:newViews})});
+if(cur) cur[1].views=newViews;
+if(isAdmin) renderAdmin();
+}catch(e){}
+}
+function renderAdmin(){
+const pending=allEntries.filter(([k,v])=> (v.status||'pending')==='pending');
+const approved=allEntries.filter(([k,v])=>v.status==='approved');
+const sold=allEntries.filter(([k,v])=>v.status==='sold');
+const deleted=allEntries.filter(([k,v])=>v.status==='deleted');
+document.getElementById('statTotal').innerText=allEntries.length;
+document.getElementById('statPending').innerText=pending.length;
+document.getElementById('statApproved').innerText=approved.length;
+document.getElementById('statSold').innerText=sold.length;
+document.getElementById('statDeleted').innerText=deleted.length;
+document.getElementById('statVeri').innerText=veriOrders.length;
+const box=document.getElementById('pendingList'); box.innerHTML='';
+if(!pending.length){box.innerHTML='<p>No pending lands.</p>';} else {
+pending.forEach(([k,v])=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img src="${v.photo||''}" style="width:100%;height:120px;object-fit:cover;border-radius:8px"><b>${v.title} - ${v.type||'Documented'}</b><p>${v.loc} • ${v.price} • Seller: ${v.seller} • 👀 Views: ${v.views||0} • Listing Fee: ${v.listingFee||''}</p><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" onclick="setStatus('${k}','approved')">✅ Approve</button><button class="btnRed" onclick="setStatus('${k}','rejected')">❌ Reject</button><button class="btnGrey" onclick="deleteLand('${k}','${(v.title||'').replace(/'/g,"")}')">🗑️ Delete + Why</button></div>`;box.appendChild(d);});
+}
+const allBox=document.getElementById('allList'); allBox.innerHTML='';
+if(!allEntries.length){allBox.innerHTML='<p>No lands yet.</p>';} else {
+allEntries.slice().reverse().forEach(([k,v])=>{
+if(v.status==='deleted') return;
+const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${v.title} - ${(v.status||'pending').toUpperCase()} ${v.status==='sold'?'✅ SOLD':''}</b><p>${v.loc} • ${v.price} • 👀 Views: ${v.views||0}</p><p class="small">Approved: ${fmtDate(v.approvedAt)} | Sold: ${fmtDate(v.soldAt)}</p><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" onclick="setStatus('${k}','approved')">✅ Approve</button><button class="btnSold" onclick="markSold('${k}','${(v.title||'').replace(/'/g,"")}')">✅ Confirm Sold</button><button class="btnGrey" onclick="deleteLand('${k}','${(v.title||'').replace(/'/g,"")}')">🗑️ Delete + Why</button></div>`;allBox.appendChild(d);
+});
+}
+const archBox=document.getElementById('archiveList'); archBox.innerHTML='';
+const q=(document.getElementById('archiveSearch')?.value||'').toLowerCase();
+let arch = allEntries.slice().reverse().filter(([k,v])=>{ if(!q) return true; return ((v.title||'')+(v.loc||'')).toLowerCase().includes(q); });
+if(!arch.length){archBox.innerHTML='<p>No records yet.</p>';} else {
+arch.forEach(([k,v])=>{
+let statusLabel = v.status==='approved'?'🟢 LIVE / APPROVED':v.status==='pending'?'🟡 PENDING':v.status==='sold'?'✅ SOLD':v.status==='deleted'?'🗑️ DELETED':(v.status||'pending');
+const d=document.createElement('div');d.className='card';d.style.borderLeft='4px solid #e67e22';d.innerHTML=`<img src="${v.photo||''}" style="width:100%;height:90px;object-fit:cover;border-radius:8px"><b>${v.title} - ${statusLabel}</b><p>${v.loc} • ${v.price} • ${v.type||''} • Seller: ${v.seller||''}</p><p style="background:#f8f9fa;padding:8px;border-radius:8px;margin-top:6px"><b>📅 Date of Approval:</b> ${fmtDate(v.approvedAt)}<br><b>📅 Date Sold:</b> ${v.soldAt?fmtDate(v.soldAt):'— Not sold yet'}<br><b>📅 Date Deleted:</b> ${v.deletedAt?fmtDate(v.deletedAt):'— Not deleted'}<br><b>❓ Why Deleted:</b> ${v.deleteReason||'—'}<br><b>👀 Views (taps to open details):</b> ${v.views||0}</p>`;archBox.appendChild(d);
+});
+}
+renderVeri();
+}
+loadLands();
+function renderLands(){
+const q=(document.getElementById('searchBox').value||'').toLowerCase(); const fp=document.getElementById('filterPrice').value; const ft=document.getElementById('filterType').value; const box=document.getElementById('landList'); box.innerHTML='';
+const filtered=lands.filter(l=>{ if(q && !((l.title||'')+(l.loc||'')).toLowerCase().includes(q)) return false; if(fp && parseInt((l.price||'').replace(/[^0-9]/g,''))>parseInt(fp)) return false; if(ft && (l.type||'Documented')!==ft) return false; return true; });
+document.getElementById('noLands').style.display=filtered.length?'none':'block';
+filtered.forEach(l=>{
+const type=l.type||'Documented';
+const isDoc = type==='Documented';
+const unlocked = isDoc || isUnlocked(l._key);
+let contactBtn='';
+if(!unlocked){
+contactBtn=`<button class="btnLock" style="margin-top:8px" onclick="unlockContact('${l._key}','${(l.title||'').replace(/'/g,"")}')">🔒 Unlock Contact - Pay GH₵ 20 to 0540329903</button><p class="small" style="text-align:center;margin-top:4px">Family / Stool Land - Send GH₵ 20 to MoMo 0540329903 to Unlock Seller Number</p>`;
+} else if(isDoc){
+contactBtn=`<a href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent('Hi Admin, I want this Documented land: '+l.title+' - '+l.price+' - '+l.loc+'. Please connect me.')}" target="_blank"><button class="btnWA" style="margin-top:8px">💬 Chat Admin on WhatsApp</button></a><p class="small" style="text-align:center">Documented - Chat Admin - Pay ONLY via Escrow to 0540329903</p>`;
+} else {
+contactBtn=`<a href="https://wa.me/${l.phone||''}?text=${encodeURIComponent('Hi, I saw your Family / Stool land '+l.title+' on BestDeals Ghana. I have paid GH₵ 20 to unlock.')}" target="_blank"><button class="btnWA" style="margin-top:8px">💬 Chat Seller on WhatsApp</button></a><p class="small" style="text-align:center">⚠️ Verify thoroughly before ANY payment. Do NOT pay full price without verification.</p>`;
+}
+const typeLabel = type==='Documented' ? '📄 Documented Land - ✅ FREE - Chat Admin' : type==='Family' ? '👨‍👩‍👧 Family Land - 🔒 Locked - Pay 20 to Unlock Seller Number' : '👑 Stool Land - 🔒 Locked - Pay 20 to Unlock Seller Number';
+const cautionBox = !isDoc ? `<div class="caution"><b>⚠️ CAUTION:</b> Family / Stool Land - NO documents. Verify THOROUGHLY before ANY payment - visit land, meet elders, confirm owner, check double sale. Do NOT pay full price without verification.</div>` : '';
+const d=document.createElement('div'); d.className='card land'; d.style.padding='10px'; d.innerHTML=`<img src="${l.photo||splashPics[0]}" onclick="trackView('${l._key}')" style="cursor:pointer"><b>${l.title}</b><p>${l.loc} • ${l.size}</p><p><b>${l.price}</b></p><p class="small">${typeLabel}</p><p class="small">Seller: ${l.seller||''} • 👀 ${l.views||0} views</p><p class="small">${l.desc||''}</p>${cautionBox}<button class="btn btn2" style="margin-top:6px" onclick="trackView('${l._key}');alert('Details: ${(l.title||'').replace(/'/g,"")} - ${l.loc} - ${l.price} - ${(l.desc||'').replace(/'/g,"")}')">👀 View Details - Tap to Count View</button>${contactBtn}<button class="btn btn2" style="margin-top:6px" onclick="viewDocByKey('${l._key}')">🔒 View Protected Document</button><button class="btnGold" style="margin-top:6px" onclick="buyVerificationForLand('${l._key}','${(l.title||'').replace(/'/g,"")}')">✅ Verify This Land - From GHS 200 - Pay to 0540329903</button><button class="btn" style="margin-top:6px" onclick="payEscrow('${(l.title||'').replace(/'/g,"")}','${l.price}')">🛡️ Pay via Escrow - MoMo 0540329903</button>`; box.appendChild(d);
+});
+}
+function viewDocByKey(key){ const e=allEntries.find(([k,v])=>k===key); if(!e||!e[1].doc){alert('No document for this land');return;} document.getElementById('docImg').src=e[1].doc; document.getElementById('docWatermark').innerText='PROTECTED • '+(user?user.name+' • '+user.email:'GUEST'); document.getElementById('docViewer').style.display='block'; }
+function closeDoc(){document.getElementById('docViewer').style.display='none';}
+document.getElementById('docBox').addEventListener('contextmenu',e=>{e.preventDefault();alert('Screenshots / saving documents is not allowed');});
+document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){document.body.classList.add('screenshot-block');setTimeout(()=>document.body.classList.remove('screenshot-block'),2000);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)document.body.classList.add('screenshot-block');else document.body.classList.remove('screenshot-block');});
+</script>
+</body>
+</html>
